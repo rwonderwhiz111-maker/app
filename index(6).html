@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zen Food Zone of Zen School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Mickey font from Google Fonts (Luckiest Guy is visually similar to Mickey Mouse font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #26547D;
+      --secondary: #EF436B;
+      --accent: #FFCE5C;
+      --success: #05C793;
+      --light: #FFF5EB;
+      --radius: 16px;
+      --shadow: 0 4px 12px rgba(38,84,125,0.09);
+      --transition: 0.2s;
+      --main-font: 'Luckiest Guy', cursive;
+      --font-size: 1.25rem;
+    }
+    body {
+      margin: 0;
+      font-family: var(--main-font);
+      background: var(--light);
+      min-height: 100vh;
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: var(--font-size);
+    }
+    header {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.3rem 0 1rem;
+      font-size: var(--font-size);
+      font-family: var(--main-font);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .zen-school-font {
+      color: var(--accent);
+      text-shadow: 1px 1px 6px var(--secondary);
+      padding-left: 5px;
+      padding-right: 5px;
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.07em;
+      font-weight: 700;
+    }
+    strong {
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.07em;
+      text-shadow: 1px 1px 6px var(--secondary);
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .mode-toggle {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0 1.5rem;
+      gap: 1rem;
+    }
+    .mode-btn {
+      padding: 0.7rem 2rem;
+      border: none;
+      border-radius: 24px;
+      font-size: var(--font-size);
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(38,84,125,0.08);
+      transition: box-shadow var(--transition), background var(--transition), color var(--transition);
+      font-family: var(--main-font);
+      letter-spacing: 0.04em;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(38,84,125,0.15);
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.3rem 1rem 2rem;
+      margin-bottom: 2rem;
+      border: 2.5px solid var(--accent);
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+    }
+    h2, h3, label {
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.03em;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+    }
+    h2 {
+      color: var(--secondary);
+      letter-spacing: 0.01em;
+    }
+    h3 {
+      color: var(--primary);
+    }
+    .section {
+      margin-bottom: 2rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+      transition: border-color var(--transition);
+      background: var(--light);
+      color: var(--primary);
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.03em;
+    }
+    input:focus, select:focus {
+      border-color: var(--success);
+      outline: none;
+    }
+    .btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      transition: background var(--transition), box-shadow var(--transition);
+      box-shadow: 0 2px 8px rgba(239,67,107,0.07);
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.03em;
+    }
+    .btn:hover, .btn:focus {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(5,199,147,0.12);
+    }
+    .btn-danger {
+      background: var(--secondary);
+      color: #fff;
+      border: 2px solid #fff;
+    }
+    .btn-danger:hover, .btn-danger:focus {
+      background: #b71c1c;
+    }
+    .btn-secondary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    .btn-secondary:hover, .btn-secondary:focus {
+      background: var(--primary);
+      color: #fff;
+    }
+    .menu-list, .sales-list, .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.02em;
+    }
+    .menu-item, .sale-item, .history-item {
+      background: var(--light);
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      padding: 1rem 1rem 0.7rem;
+      box-shadow: 0 2px 8px rgba(38,84,125,0.05);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1.2px solid var(--accent);
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+    }
+    .menu-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+    }
+    .sale-stats {
+      display: flex;
+      justify-content: space-between;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(255,206,92,0.1);
+      margin-bottom: 1rem;
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+      letter-spacing: 0.03em;
+    }
+    .error {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-family: var(--main-font);
+      font-size: var(--font-size);
+    }
+    @media (max-width: 500px) {
+      :root {
+        --font-size: 1rem;
+      }
+      .container {
+        max-width: 98vw;
+        padding: 0.7rem 0.3rem 1rem;
+      }
+      header {
+        font-size: var(--font-size);
+        padding: 1rem 0 0.7rem;
+      }
+      .zen-school-font {
+        font-size: var(--font-size);
+      }
+      h2, h3, label {
+        font-size: var(--font-size);
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      background: #eee;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 7px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Zen Food Zone <strong>of</strong> <span class="zen-school-font">Zen School</span>
+  </header>
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="ownerModeBtn">Owner Mode</button>
+    <button class="mode-btn" id="studentModeBtn">Student Mode</button>
+  </div>
+  <div class="container" id="ownerSection">
+    <h2>Owner Mode</h2>
+    <div class="section">
+      <form id="addMenuForm">
+        <label for="itemName">Menu Item Name</label>
+        <input type="text" id="itemName" autocomplete="off" placeholder="E.g. Veg Sandwich" required>
+        <label for="itemPrice">Price (₹)</label>
+        <input type="number" id="itemPrice" min="1" step="1" placeholder="E.g. 30" required>
+        <button class="btn" type="submit">Add Item</button>
+        <span class="error" id="menuError"></span>
+      </form>
+    </div>
+    <div class="section">
+      <h3>Menu Items</h3>
+      <ul class="menu-list" id="menuList"></ul>
+    </div>
+    <div class="section">
+      <div class="sale-stats">
+        <span>Total Sales: <span id="totalSales">0</span></span>
+        <span>Total Revenue: ₹ <span id="totalRevenue">0</span></span>
+      </div>
+      <h3>Recent Sales</h3>
+      <ul class="sales-list" id="salesList"></ul>
+    </div>
+  </div>
+  <div class="container" id="studentSection" style="display:none;">
+    <h2>Student Mode</h2>
+    <div class="section">
+      <h3>Menu</h3>
+      <form id="purchaseForm">
+        <label for="studentItem">Select Item</label>
+        <select id="studentItem"></select>
+        <label for="studentQty">Quantity</label>
+        <input type="number" id="studentQty" min="1" step="1" value="1" required>
+        <button class="btn" type="submit">Buy</button>
+        <span class="error" id="studentError"></span>
+      </form>
+    </div>
+    <div class="section">
+      <div class="sale-stats">
+        <span>Total Purchases: <span id="studentTotalPurchases">0</span></span>
+        <span>Total Spent: ₹ <span id="studentTotalSpent">0</span></span>
+      </div>
+      <h3>My Purchase History</h3>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+  </div>
+  <script>
+    // --- LocalStorage Keys ---
+    const MENU_KEY = "zenfoodzone_menu";
+    const SALES_KEY = "zenfoodzone_sales";
+    const HISTORY_KEY = "zenfoodzone_purchase_history";
+
+    // --- App State ---
+    let menu = [];
+    let sales = [];
+    let purchaseHistory = [];
+
+    // --- DOM Elements ---
+    const ownerSection = document.getElementById('ownerSection');
+    const studentSection = document.getElementById('studentSection');
+    const ownerModeBtn = document.getElementById('ownerModeBtn');
+    const studentModeBtn = document.getElementById('studentModeBtn');
+
+    // Owner Mode DOM
+    const addMenuForm = document.getElementById('addMenuForm');
+    const itemNameInput = document.getElementById('itemName');
+    const itemPriceInput = document.getElementById('itemPrice');
+    const menuError = document.getElementById('menuError');
+    const menuList = document.getElementById('menuList');
+    const totalSales = document.getElementById('totalSales');
+    const totalRevenue = document.getElementById('totalRevenue');
+    const salesList = document.getElementById('salesList');
+
+    // Student Mode DOM
+    const purchaseForm = document.getElementById('purchaseForm');
+    const studentItemSelect = document.getElementById('studentItem');
+    const studentQtyInput = document.getElementById('studentQty');
+    const studentError = document.getElementById('studentError');
+    const historyList = document.getElementById('historyList');
+    const studentTotalPurchases = document.getElementById('studentTotalPurchases');
+    const studentTotalSpent = document.getElementById('studentTotalSpent');
+
+    // --- Utility Functions ---
+    function saveMenu() {
+      localStorage.setItem(MENU_KEY, JSON.stringify(menu));
+    }
+    function saveSales() {
+      localStorage.setItem(SALES_KEY, JSON.stringify(sales));
+    }
+    function saveHistory() {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(purchaseHistory));
+    }
+    function loadData() {
+      menu = JSON.parse(localStorage.getItem(MENU_KEY) || "[]");
+      sales = JSON.parse(localStorage.getItem(SALES_KEY) || "[]");
+      purchaseHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    }
+    function formatCurrency(val) {
+      return `₹ ${val}`;
+    }
+    function formatDate(dt) {
+      const d = new Date(dt);
+      return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+    function showError(el, msg) {
+      el.textContent = msg;
+      setTimeout(()=>{ el.textContent = ''; }, 2600);
+    }
+    function clearError(el) {
+      el.textContent = '';
+    }
+
+    // --- Owner Mode Functions ---
+    function renderMenu() {
+      menuList.innerHTML = '';
+      if (menu.length === 0) {
+        menuList.innerHTML = "<li style='color:#666;padding:0.7rem;'>No items yet.</li>";
+        return;
+      }
+      menu.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'menu-item';
+        li.innerHTML = `
+          <div class="flex-row">
+            <span>
+              <strong>${item.name}</strong><br>
+              <span style="color:var(--primary);font-weight:500;">${formatCurrency(item.price)}</span>
+            </span>
+            <div class="menu-actions">
+              <button class="btn-secondary btn" data-edit="${idx}">Edit</button>
+              <button class="btn-danger btn" data-delete="${idx}">Delete</button>
+            </div>
+          </div>
+        `;
+        menuList.appendChild(li);
+      });
+      // Attach event listeners for edit and delete
+      menuList.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.onclick = () => editMenuItem(parseInt(btn.dataset.edit));
+      });
+      menuList.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.onclick = () => deleteMenuItem(parseInt(btn.dataset.delete));
+      });
+    }
+    function editMenuItem(idx) {
+      const item = menu[idx];
+      const li = menuList.children[idx];
+      li.innerHTML = `
+        <form id="editForm${idx}">
+          <label>Edit Name</label>
+          <input type="text" id="editName${idx}" value="${item.name}" required>
+          <label>Edit Price (₹)</label>
+          <input type="number" id="editPrice${idx}" min="1" step="1" value="${item.price}" required>
+          <button class="btn" type="submit">Save</button>
+          <button class="btn-secondary btn" type="button" id="cancelEdit${idx}">Cancel</button>
+          <span class="error" id="editError${idx}"></span>
+        </form>
+      `;
+      document.getElementById(`editForm${idx}`).onsubmit = (e) => {
+        e.preventDefault();
+        const newName = document.getElementById(`editName${idx}`).value.trim();
+        const newPrice = parseInt(document.getElementById(`editPrice${idx}`).value);
+        if (!newName) {
+          showError(document.getElementById(`editError${idx}`), "Name can't be empty.");
+          return;
+        }
+        if (isNaN(newPrice) || newPrice <= 0) {
+          showError(document.getElementById(`editError${idx}`), "Price must be > 0.");
+          return;
+        }
+        menu[idx] = {name: newName, price: newPrice};
+        saveMenu();
+        renderMenu();
+        renderStudentMenu();
+      };
+      document.getElementById(`cancelEdit${idx}`).onclick = () => renderMenu();
+    }
+    function deleteMenuItem(idx) {
+      if (!confirm(`Delete "${menu[idx].name}"?`)) return;
+      menu.splice(idx, 1);
+      saveMenu();
+      renderMenu();
+      renderStudentMenu();
+    }
+    addMenuForm.onsubmit = function(e) {
+      e.preventDefault();
+      const name = itemNameInput.value.trim();
+      const price = parseInt(itemPriceInput.value);
+      if (!name) {
+        showError(menuError, "Name can't be empty.");
+        return;
+      }
+      if (isNaN(price) || price <= 0) {
+        showError(menuError, "Price must be > 0.");
+        return;
+      }
+      menu.push({name, price});
+      saveMenu();
+      itemNameInput.value = '';
+      itemPriceInput.value = '';
+      renderMenu();
+      renderStudentMenu();
+      clearError(menuError);
+    };
+    function renderSales() {
+      // Show recent 8 sales
+      salesList.innerHTML = '';
+      if (sales.length === 0) {
+        salesList.innerHTML = "<li style='color:#666;padding:0.7rem;'>No sales yet.</li>";
+        return;
+      }
+      const recent = sales.slice(-8).reverse();
+      recent.forEach(s => {
+        const li = document.createElement('li');
+        li.className = 'sale-item';
+        li.innerHTML = `
+          <div class="flex-row">
+            <span>
+              <strong>${s.itemName}</strong> x ${s.qty}
+            </span>
+            <span style="color:var(--primary);font-weight:600;">
+              ${formatCurrency(s.amount)}
+            </span>
+          </div>
+          <div style="font-size:1em;color:#555;margin-top:0.25em;">
+            <span>${formatDate(s.date)}</span>
+          </div>
+        `;
+        salesList.appendChild(li);
+      });
+      // Sales stats
+      totalSales.textContent = sales.length;
+      totalRevenue.textContent = sales.reduce((sum,s)=>sum+s.amount,0);
+    }
+
+    // --- Student Mode Functions ---
+    function renderStudentMenu() {
+      studentItemSelect.innerHTML = '';
+      if (menu.length === 0) {
+        studentItemSelect.innerHTML = '<option value="">No items available</option>';
+        studentItemSelect.disabled = true;
+        return;
+      }
+      menu.forEach((item, idx) => {
+        const option = document.createElement('option');
+        option.value = idx;
+        option.textContent = `${item.name} - ₹${item.price}`;
+        studentItemSelect.appendChild(option);
+      });
+      studentItemSelect.disabled = false;
+    }
+    purchaseForm.onsubmit = function(e) {
+      e.preventDefault();
+      const selectedIdx = studentItemSelect.value;
+      const qty = parseInt(studentQtyInput.value);
+      if (selectedIdx === '' || isNaN(qty) || qty < 1) {
+        showError(studentError, "Please select item and quantity ≥ 1.");
+        return;
+      }
+      const item = menu[selectedIdx];
+      if (!item) {
+        showError(studentError, "Invalid item selected.");
+        return;
+      }
+      const amount = item.price * qty;
+      const sale = {
+        itemName: item.name,
+        qty,
+        amount,
+        date: new Date().toISOString()
+      };
+      // Record sale for owner
+      sales.push(sale);
+      saveSales();
+      renderSales();
+      // Record purchase for student
+      purchaseHistory.push(sale);
+      saveHistory();
+      renderHistory();
+      renderStudentStats();
+      // Reset form
+      studentQtyInput.value = '1';
+      clearError(studentError);
+    };
+    function renderHistory() {
+      historyList.innerHTML = '';
+      if (purchaseHistory.length === 0) {
+        historyList.innerHTML = "<li style='color:#666;padding:0.7rem;'>No purchases yet.</li>";
+        return;
+      }
+      purchaseHistory.slice().reverse().forEach((p, idx) => {
+        const li = document.createElement('li');
+        li.className = 'history-item';
+        li.innerHTML = `
+          <div class="flex-row">
+            <span>
+              <strong>${p.itemName}</strong> x ${p.qty}
+            </span>
+            <span style="color:var(--secondary);font-weight:600;">
+              ${formatCurrency(p.amount)}
+            </span>
+          </div>
+          <div style="font-size:1em;color:#777;margin-top:0.2em;">
+            <span>${formatDate(p.date)}</span>
+          </div>
+        `;
+        historyList.appendChild(li);
+      });
+    }
+    function renderStudentStats() {
+      studentTotalPurchases.textContent = purchaseHistory.length;
+      studentTotalSpent.textContent = purchaseHistory.reduce((sum,p)=>sum+p.amount,0);
+    }
+
+    // --- Mode Toggling ---
+    ownerModeBtn.onclick = () => toggleMode(true);
+    studentModeBtn.onclick = () => toggleMode(false);
+    function toggleMode(owner=true) {
+      if (owner) {
+        ownerSection.style.display = '';
+        studentSection.style.display = 'none';
+        ownerModeBtn.classList.add('active');
+        studentModeBtn.classList.remove('active');
+      } else {
+        ownerSection.style.display = 'none';
+        studentSection.style.display = '';
+        ownerModeBtn.classList.remove('active');
+        studentModeBtn.classList.add('active');
+      }
+    }
+
+    // --- Initial Render ---
+    function init() {
+      loadData();
+      renderMenu();
+      renderSales();
+      renderStudentMenu();
+      renderHistory();
+      renderStudentStats();
+    }
+    window.onload = init;
+  </script>
+</body>
+</html>
